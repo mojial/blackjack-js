@@ -1,12 +1,57 @@
-# BlackJack Vite
+# Blackjack
 
-Pasos para ejecutar proyecto:
+A browser-based Blackjack project built with JavaScript and Vite.
 
-1. Clonar repositorio
-2. Ejecutar ```npm install``` para reconstruir los módulos de node
-3. Correr el devServer ```npm run dev```
-4. Abrir el proyecto en: ```localhost```
-## Producción
+## Tech stack
 
-1. Ejecutar ```npm run build```
-2. Tomar la carpeta ```dist``` y desplegarla
+- JavaScript
+- HTML
+- CSS
+- Vite
+- Underscore.js
+
+## Requirements
+
+- Node.js
+- npm
+
+## Getting started
+
+Install dependencies:
+
+```bash
+npm install
+```
+
+Start the development server:
+
+```bash
+npm run dev
+```
+
+Vite prints the local URL in the terminal once the server is ready.
+
+## Production build
+
+```bash
+npm run build
+```
+
+The production-ready files are generated in `dist/`.
+
+To preview the production build locally:
+
+```bash
+npm run preview
+```
+
+## Project structure
+
+- `index.html` — application entry point.
+- `src/` — game source code.
+- `style.css` — application styles.
+- `public/` — static public assets.
+
+---
+
+Developed by [mojial](https://github.com/mojial).
