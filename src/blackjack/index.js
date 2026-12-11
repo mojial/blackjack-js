@@ -25,7 +25,7 @@ import { crearDeck, pedirCarta, valorCarta, turnoComputadora, crearCartaHTML } f
  const divCartasJugador     = document.querySelector('#jugador-cartas');
  const divCartasComputadora = document.querySelector('#computadora-cartas');
  
- const puntosHTML = document.querySelectorAll('small');
+ const puntosHTML = [\n     document.querySelector('#player-score'),\n     document.querySelector('#dealer-score')\n ];\n const gameStatus = document.querySelector('#game-status');
  
   
  deck = crearDeck(tipos, especiales);
@@ -44,13 +44,13 @@ import { crearDeck, pedirCarta, valorCarta, turnoComputadora, crearCartaHTML } f
      divCartasJugador.append( imgCarta );
  
      if ( puntosJugador > 21 ) {
-         console.warn('Lo siento mucho, perdiste');
+         gameStatus.textContent = 'You went over 21. Dealer turn.';
          btnPedir.disabled   = true;
          btnDetener.disabled = true;
          turnoComputadora( puntosJugador, puntosHTML[1], divCartasComputadora, deck );
  
      } else if ( puntosJugador === 21 ) {
-         console.warn('21, genial!');
+         gameStatus.textContent = '21! Dealer turn.';
          btnPedir.disabled   = true;
          btnDetener.disabled = true;
          turnoComputadora( puntosJugador, puntosHTML[1], divCartasComputadora, deck );

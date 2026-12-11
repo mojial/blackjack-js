@@ -1,25 +1,75 @@
-html, body {
-  margin: 0px;
-  background-color: #2F4F30;
-  color: white;
+:root {
+  color-scheme: dark;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: #153d2b;
+  color: #fff;
 }
 
+* { box-sizing: border-box; }
+
+html, body {
+  min-height: 100%;
+  margin: 0;
+  background: radial-gradient(ellipse at top, #236443 0%, #153d2b 62%, #0d281c 100%);
+  color: #fff;
+}
 
 .titulo {
+  padding: 1.5rem 1rem;
   text-align: center;
-  background-color: black;
-  color: white;
-  padding: 20px;
-  font-size: 25px;
+  background: rgba(5, 20, 13, 0.72);
+  border-bottom: 1px solid rgba(255,255,255,.12);
+}
+
+.titulo p, .score-label { color: rgba(255,255,255,.76); }
+
+.game-controls {
+  padding: 1.25rem;
+  border: 1px solid rgba(255,255,255,.14);
+  border-radius: 1rem;
+  background: rgba(0,0,0,.16);
+}
+
+#game-status { min-height: 1.5rem; color: #f5e6a8; }
+
+.player-area {
+  min-height: 190px;
+  padding: 1.25rem;
+  border: 1px solid rgba(255,255,255,.12);
+  border-radius: 1rem;
+  background: rgba(0,0,0,.12);
+}
+
+.hand {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: .5rem;
+  min-height: 125px;
 }
 
 .carta {
   position: relative;
-  width: 150px;
-  left: 100px;
-  margin-left: -75px;
+  display: block;
+  width: clamp(72px, 11vw, 112px);
+  height: auto;
+  margin: 0;
+  filter: drop-shadow(0 5px 8px rgba(0,0,0,.28));
 }
 
-#computadora-cartas, #jugador-cartas {
-  height: 240px;
+button:focus-visible {
+  outline: 3px solid #f5d76e;
+  outline-offset: 3px;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: .48;
+}
+
+@media (max-width: 576px) {
+  .titulo { padding: 1.1rem .75rem; }
+  .game-controls, .player-area { padding: 1rem; }
+  .hand { min-height: 100px; gap: .35rem; }
+  .carta { width: clamp(58px, 17vw, 82px); }
 }
