@@ -1,53 +1,56 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Blackjack - Vite</title>
-
-    <!-- CSS only -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-Zenh87qX5JnK2Jl0vWa8Ck2rdkQ2Bzep5IDxbcnCeuOxjzrPF/et3URy9Bv1WTRi" crossorigin="anonymous">
+    <meta name="theme-color" content="#153d2b" />
+    <meta name="description" content="A simple browser-based Blackjack game built with JavaScript." />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>Blackjack | JavaScript Card Game</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-Zenh87qX5JnK2Jl0vWa8Ck2rdkQ2Bzep5IDxbcnCeuOxjzrPF/et3URy9Bv1WTRi"
+      crossorigin="anonymous"
+    />
   </head>
   <body>
-
     <header class="titulo">
-        Blackjack
+      <h1 class="h2 mb-0">Blackjack</h1>
+      <p class="mb-0 mt-1">Get as close to 21 as you can without going over.</p>
     </header>
-    
-    <div class="row mt-2">
-        <div id="divBotones" class="col text-center">
 
-            <button id="btnNuevo" class="btn btn-danger">Nuevo Juego</button>
-            <button id="btnPedir" class="btn btn-primary">Pedir carta</button>
-            <button id="btnDetener" class="btn btn-primary">Detener</button> 
-
+    <main class="container py-4">
+      <section class="game-controls mb-4" aria-label="Game controls">
+        <div id="divBotones" class="d-flex flex-wrap justify-content-center gap-2">
+          <button id="btnNuevo" class="btn btn-danger" type="button">New game</button>
+          <button id="btnPedir" class="btn btn-primary" type="button" disabled>Hit</button>
+          <button id="btnDetener" class="btn btn-outline-light" type="button" disabled>Stand</button>
         </div>
-    </div>
+        <p id="game-status" class="text-center mt-3 mb-0" role="status" aria-live="polite">
+          Start a new game to play.
+        </p>
+      </section>
 
-    <div class="row container">
-        <div class="col">
-
-            <h1>Jugador 1 - <small>0</small></h1>
-            <div id="jugador-cartas">
-                <!-- <img class="carta" src="assets/cartas/2C.png"> -->
-            </div>
-
+      <section class="table-area" aria-label="Blackjack table">
+        <div class="player-area mb-4">
+          <div class="d-flex align-items-baseline gap-2">
+            <h2 class="h4 mb-3">Player</h2>
+            <span class="score-label">Score: <strong id="player-score">0</strong></span>
+          </div>
+          <div id="jugador-cartas" class="hand" aria-label="Player's cards"></div>
         </div>
-    </div>
 
-    <div class="row container mt-2">
-        <div class="col">
-
-            <h1>Computadora - <small>0</small></h1>
-            <div id="computadora-cartas">
-                <!-- <img class="carta" src="assets/cartas/3C.png"> -->
-            </div>
-
+        <div class="player-area">
+          <div class="d-flex align-items-baseline gap-2">
+            <h2 class="h4 mb-3">Dealer</h2>
+            <span class="score-label">Score: <strong id="dealer-score">0</strong></span>
+          </div>
+          <div id="computadora-cartas" class="hand" aria-label="Dealer's cards"></div>
         </div>
-    </div>
+      </section>
+    </main>
 
-    <div id="app"></div>
     <script type="module" src="/main.js"></script>
   </body>
 </html>
