@@ -1,43 +1,40 @@
 import { pedirCarta, valorCarta, crearCartaHTML } from './';
 
-/**
- * turno de la computadora
- * @param {Number} puntosMinimos puntos minimos que la computadora necesita para ganar
- * @param {HTMLElement} puntosHTML elemento HTML para mostrar los puntos 
- * @param {HTMLElement} divCartasComputadora elemento HTML para mostrar las cartas 
- * @param {Array<String>} deck 
- */
-export const turnoComputadora = ( puntosMinimos, puntosHTML, divCartasComputadora, deck = [] ) => {
+export const turnoComputadora = (
+  puntosMinimos,
+  puntosHTML,
+  divCartasComputadora,
+  deck = [],
+  onResult = () => {}
+) => {
+  if (typeof puntosMinimos !== 'number') throw new Error('Player score is required.');
+  if (!puntosHTML || !divCartasComputadora) throw new Error('Dealer elements are required.');
 
-    if ( !puntosMinimos ) throw new Error('Puntos mínimos son necesarios');
-    if ( !puntosHTML ) throw new Error('Argumento puntosHTML es necesario');
+  let puntosComputadora = 0;
 
-    let puntosComputadora = 0;
- 
-    do {
-        const carta = pedirCarta( deck );
+  while (puntosComputadora < puntosMinimos && puntosMinimos <= 21) {
+    if (!deck.length) break;
 
-        puntosComputadora = puntosComputadora + valorCarta( carta );
-        puntosHTML.innerText = puntosComputadora;
-        
-        const imgCarta = crearCartaHTML( carta );
-        divCartasComputadora.append( imgCarta );
+    const carta = pedirCarta(deck);
+    puntosComputadora += valorCarta(carta);
+    puntosHTML.textContent = String(puntosComputadora);
+    divCartasComputadora.append(crearCartaHTML(carta));
 
-        if( puntosMinimos > 21 ) {
-            break;
-        }
+    if (puntosMinimos > 21) break;
+  }
 
-    } while(  (puntosComputadora < puntosMinimos)  && (puntosMinimos <= 21 ) );
+  let result;
+  if (puntosMinimos > 21) {
+    result = 'You went over 21. Dealer wins.';
+  } else if (puntosComputadora > 21) {
+    result = 'Dealer went over 21. You win!';
+  } else if (puntosComputadora === puntosMinimos) {
+    result = 'Push. It is a tie.';
+  } else if (puntosComputadora > puntosMinimos) {
+    result = 'Dealer wins.';
+  } else {
+    result = 'You win!';
+  }
 
-    setTimeout(() => {
-        if( puntosComputadora === puntosMinimos ) {
-            alert('Nadie gana :(');
-        } else if ( puntosMinimos > 21 ) {
-            alert('Computadora gana')
-        } else if( puntosComputadora > 21 ) {
-            alert('Jugador Gana');
-        } else {
-            alert('Computadora Gana')
-        }
-    }, 100 );
-}
+  onResult(result);
+};
